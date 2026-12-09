@@ -1,30 +1,21 @@
-![Mwako](docs/media/mwako.png)
+<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/mwako.png"><img src="docs/media/mwako-light.png" width="720" alt="Mwako"></picture></h1>
 
-**English** · [Português (Brasil)](README.pt-BR.md)
+<p align="center">Turn the flashlight on or off with two sideways strokes of your wrist. Motion recognition runs on your phone, even offline.</p>
+<p align="center"><img src="https://img.shields.io/badge/Android-8.0%2B-ffbe58" alt="Android 8.0+"> · <strong>English</strong> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
+<p align="center"><strong><a href="https://github.com/flugeru/Mwako/archive/refs/heads/main.zip">Download source (.zip)</a></strong></p>
 
-Two sideways strokes of your wrist turn the flashlight on. Repeat the gesture to turn it off. Mwako recognizes movement on the device, without an account or an internet connection.
+<p align="center">
+<a href="docs/media/home-en.png"><img src="docs/media/home-en.png" width="32%" alt="Home"></a>
+<a href="docs/media/settings-en.png"><img src="docs/media/settings-en.png" width="32%" alt="Settings"></a>
+<a href="docs/media/practice-en.png"><img src="docs/media/practice-en.png" width="32%" alt="Gesture training"></a>
+</p>
 
-**Android 8.0 and later** · **Version 1.0.5** · Developed by **Flügel** · [Official website](https://flugel.dev/Mwako)
+## Using Mwako
 
-**App screenshots:** [Home](docs/media/home-en.png) · [Settings](docs/media/settings-en.png) · [Gesture training](docs/media/practice-en.png)
+1. Enable **Gesture recognition** on the home screen. Move your wrist sideways twice to toggle the light, or tap the flashlight button for manual control.
+2. In **Settings**, choose two or three strokes. Open **Gesture training** to tune sensitivity without switching on the flashlight.
+3. Enable **Background recognition** to use the gesture in other apps. Screen-off detection depends on the device’s sensors and battery settings.
 
-## Getting started
+## Build from source
 
-1. Turn on **Gesture recognition** on the home screen. You can also tap the flashlight button; its indicator reflects the state reported by Android.
-2. Open **Settings → Calibrate gesture** to practice without turning on the light. Adjust sensitivity until each sequence registers once.
-3. Enable background recognition to use the gesture in other apps. With the screen off, availability depends on the phone’s sensors and battery settings.
-
-## Project layout
-
-| Directory | Purpose |
-| --- | --- |
-| [android/](android/) | Android interface in 15 languages, sensor service and flashlight control. |
-| [engine/](engine/) | Rust detector that recognizes changes in wrist direction. |
-| [replay/](replay/) | Desktop replay of recorded sensor events through the same detector. |
-| [scripts/](scripts/) | Native builds for 32-bit and 64-bit ARM and x86. |
-
-## Development
-
-From the project root, run `scripts/build-native.ps1`, then `gradle :android:assembleDebug`. To test the detector independently, run `cargo test --manifest-path engine/Cargo.toml`.
-
-The Android application ID is `com.flugel.mwako`. Diagnostic recordings are optional, stay on the device and can be exported by the user.
+Run `scripts/build-native.ps1` from the project root, then `gradle :android:assembleDebug`. To test the Rust detector separately, run `cargo test --manifest-path engine/Cargo.toml`.

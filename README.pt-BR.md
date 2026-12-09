@@ -1,30 +1,21 @@
-![Mwako](docs/media/mwako.png)
+<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/mwako.png"><img src="docs/media/mwako-light.png" width="720" alt="Mwako"></picture></h1>
 
-[English](README.md) · **Português (Brasil)**
+<p align="center">Acenda ou apague a lanterna com dois movimentos laterais do pulso. O reconhecimento acontece no próprio aparelho, mesmo sem internet.</p>
+<p align="center"><img src="https://img.shields.io/badge/Android-8.0%2B-ffbe58" alt="Android 8.0+"> · <a href="README.md">English</a> · <strong>Português (Brasil)</strong></p>
+<p align="center"><strong><a href="https://github.com/flugeru/Mwako/archive/refs/heads/main.zip">Baixar código-fonte (.zip)</a></strong></p>
 
-Dois movimentos laterais do pulso acendem a lanterna. Repita o gesto para apagá-la. O Mwako reconhece o movimento no próprio aparelho, sem conta ou conexão com a internet.
-
-**Android 8.0 ou superior** · **Versão 1.0.5** · Desenvolvido por **Flügel** · [Site oficial](https://flugel.dev/Mwako)
-
-**Capturas do aplicativo:** [Tela inicial](docs/media/home-pt.png) · [Configurações](docs/media/settings-pt.png) · [Treino de gestos](docs/media/practice-pt.png)
+<p align="center">
+<a href="docs/media/home-pt.png"><img src="docs/media/home-pt.png" width="32%" alt="Tela inicial"></a>
+<a href="docs/media/settings-pt.png"><img src="docs/media/settings-pt.png" width="32%" alt="Configurações"></a>
+<a href="docs/media/practice-pt.png"><img src="docs/media/practice-pt.png" width="32%" alt="Treino de gestos"></a>
+</p>
 
 ## Como usar
 
-1. Na tela inicial, ative **Reconhecimento de gestos**. O botão da lanterna também permite controlar a luz manualmente e mostra o estado informado pelo Android.
-2. Em **Configurações → Calibrar gesto**, experimente o movimento sem acender a luz. Ajuste a sensibilidade até que cada sequência seja reconhecida uma vez.
-3. Para usar o gesto em outros aplicativos, habilite a detecção em segundo plano. Com a tela apagada, a resposta depende dos sensores e das restrições de bateria do aparelho.
+1. Ative **Reconhecimento de gestos** na tela inicial. Faça dois movimentos laterais com o pulso para acender ou apagar a luz. Para controlar a lanterna manualmente, toque no botão central.
+2. Em **Configurações**, escolha dois ou três movimentos por gesto. Toque em **Calibrar gesto** para ajustar a sensibilidade sem acender a lanterna.
+3. Ative **Detectar em segundo plano** para usar o gesto em outros aplicativos. Com a tela apagada, a detecção depende dos sensores e das configurações de bateria do aparelho.
 
-## Organização
+## Compilar o aplicativo
 
-| Pasta | Finalidade |
-| --- | --- |
-| [android/](android/) | Interface em português e outros 14 idiomas, leitura de sensores e controle da lanterna. |
-| [engine/](engine/) | Motor Rust que identifica as mudanças de direção do pulso. |
-| [replay/](replay/) | Utilitário que reproduz uma gravação de sensores no mesmo motor usado pelo aplicativo. |
-| [scripts/](scripts/) | Compilação da biblioteca nativa para ARM e x86, em 32 e 64 bits. |
-
-## Desenvolvimento
-
-Na raiz do projeto, execute `scripts/build-native.ps1` e depois `gradle :android:assembleDebug`. Para testar o reconhecimento separadamente, use `cargo test --manifest-path engine/Cargo.toml`.
-
-O identificador do aplicativo é `com.flugel.mwako`. Gravações de diagnóstico são opcionais, ficam no aparelho e só são exportadas por iniciativa do usuário.
+Na raiz do projeto, execute `scripts/build-native.ps1` e depois `gradle :android:assembleDebug`. Para testar o reconhecimento separadamente, execute `cargo test --manifest-path engine/Cargo.toml`.
