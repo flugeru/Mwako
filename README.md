@@ -1,26 +1,30 @@
 # Mwako
 
-Dois movimentos laterais do pulso acendem a lanterna. Repita o gesto para apagá-la. O Mwako reconhece o movimento no próprio aparelho, sem conta ou conexão com a internet.
+**English** · [Português (Brasil)](README.pt-BR.md)
 
-**Android 8.0 ou superior** · **Versão 1.0.5** · Desenvolvido por **Flügel** · [Site oficial](https://flugel.dev/Mwako)
+![Mwako: home screen, gesture settings and calibration](docs/media/mwako-en.png)
 
-## Como usar
+Two sideways strokes of your wrist turn the flashlight on. Repeat the gesture to turn it off. Mwako recognizes movement on the device, without an account or an internet connection.
 
-1. Na tela inicial, ative **Reconhecimento de gestos**. O botão da lanterna também permite controlar a luz manualmente e mostra o estado informado pelo Android.
-2. Em **Configurações → Calibrar gesto**, experimente o movimento sem acender a luz. Ajuste a sensibilidade até que cada sequência seja reconhecida uma vez.
-3. Para usar o gesto em outros aplicativos, habilite a detecção em segundo plano. Com a tela apagada, a resposta depende dos sensores e das restrições de bateria do aparelho.
+**Android 8.0 and later** · **Version 1.0.5** · Developed by **Flügel** · [Official website](https://flugel.dev/Mwako)
 
-## Organização
+## Getting started
 
-| Pasta | Finalidade |
+1. Turn on **Gesture recognition** on the home screen. You can also tap the flashlight button; its indicator reflects the state reported by Android.
+2. Open **Settings → Calibrate gesture** to practice without turning on the light. Adjust sensitivity until each sequence registers once.
+3. Enable background recognition to use the gesture in other apps. With the screen off, availability depends on the phone’s sensors and battery settings.
+
+## Project layout
+
+| Directory | Purpose |
 | --- | --- |
-| [android/](android/) | Interface em português e outros 14 idiomas, leitura de sensores e controle da lanterna. |
-| [engine/](engine/) | Motor Rust que identifica as mudanças de direção do pulso. |
-| [replay/](replay/) | Utilitário que reproduz uma gravação de sensores no mesmo motor usado pelo aplicativo. |
-| [scripts/](scripts/) | Compilação da biblioteca nativa para ARM e x86, em 32 e 64 bits. |
+| [android/](android/) | Android interface in 15 languages, sensor service and flashlight control. |
+| [engine/](engine/) | Rust detector that recognizes changes in wrist direction. |
+| [replay/](replay/) | Desktop replay of recorded sensor events through the same detector. |
+| [scripts/](scripts/) | Native builds for 32-bit and 64-bit ARM and x86. |
 
-## Desenvolvimento
+## Development
 
-Na raiz do projeto, execute `scripts/build-native.ps1` e depois `gradle :android:assembleDebug`. Para testar o reconhecimento separadamente, use `cargo test --manifest-path engine/Cargo.toml`.
+From the project root, run `scripts/build-native.ps1`, then `gradle :android:assembleDebug`. To test the detector independently, run `cargo test --manifest-path engine/Cargo.toml`.
 
-O identificador do aplicativo é `com.flugel.mwako`. Gravações de diagnóstico são opcionais, ficam no aparelho e só são exportadas por iniciativa do usuário.
+The Android application ID is `com.flugel.mwako`. Diagnostic recordings are optional, stay on the device and can be exported by the user.
