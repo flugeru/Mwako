@@ -1,6 +1,6 @@
 <h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/mwako.png"><img src="docs/media/mwako-light.png" width="720" alt="Mwako"></picture></h1>
 
-<p align="center">Turn the flashlight on or off with two sideways strokes of your wrist. Motion recognition runs on your phone, even offline.</p>
+<p align="center">Turn the flashlight on or off with two sideways strokes of your wrist.</p>
 <p align="center"><img src="https://img.shields.io/badge/Android-8.0%2B-ffbe58" alt="Android 8.0+"> · <strong>English</strong> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
 <p align="center"><strong><a href="https://github.com/flugeru/Mwako/archive/refs/heads/main.zip">Download source (.zip)</a></strong></p>
 

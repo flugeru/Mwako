@@ -1,6 +1,6 @@
 <h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/mwako.png"><img src="docs/media/mwako-light.png" width="720" alt="Mwako"></picture></h1>
 
-<p align="center">Acenda ou apague a lanterna com dois movimentos laterais do pulso. O reconhecimento acontece no próprio aparelho, mesmo sem internet.</p>
+<p align="center">Acenda ou apague a lanterna com dois movimentos laterais do pulso.</p>
 <p align="center"><img src="https://img.shields.io/badge/Android-8.0%2B-ffbe58" alt="Android 8.0+"> · <a href="README.md">English</a> · <strong>Português (Brasil)</strong></p>
 <p align="center"><strong><a href="https://github.com/flugeru/Mwako/archive/refs/heads/main.zip">Baixar código-fonte (.zip)</a></strong></p>
 
