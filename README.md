@@ -1,8 +1,6 @@
-# Mwako
+![Mwako](docs/media/mwako.png)
 
 **English** · [Português (Brasil)](README.pt-BR.md)
-
-![Mwako](docs/media/mwako.png)
 
 Two sideways strokes of your wrist turn the flashlight on. Repeat the gesture to turn it off. Mwako recognizes movement on the device, without an account or an internet connection.
 

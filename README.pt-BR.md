@@ -1,8 +1,6 @@
-# Mwako
+![Mwako](docs/media/mwako.png)
 
 [English](README.md) · **Português (Brasil)**
-
-![Mwako](docs/media/mwako.png)
 
 Dois movimentos laterais do pulso acendem a lanterna. Repita o gesto para apagá-la. O Mwako reconhece o movimento no próprio aparelho, sem conta ou conexão com a internet.
 
