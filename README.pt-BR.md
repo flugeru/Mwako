@@ -2,11 +2,13 @@
 
 [English](README.md) · **Português (Brasil)**
 
-![Mwako: tela inicial, configurações e treino de gestos](docs/media/mwako-pt.png)
+![Mwako · Flügel / Android](docs/media/mwako-pt.png)
 
 Dois movimentos laterais do pulso acendem a lanterna. Repita o gesto para apagá-la. O Mwako reconhece o movimento no próprio aparelho, sem conta ou conexão com a internet.
 
 **Android 8.0 ou superior** · **Versão 1.0.5** · Desenvolvido por **Flügel** · [Site oficial](https://flugel.dev/Mwako)
+
+**Capturas do aplicativo:** [Tela inicial](docs/media/home-pt.png) · [Configurações](docs/media/settings-pt.png) · [Treino de gestos](docs/media/practice-pt.png)
 
 ## Como usar
 
