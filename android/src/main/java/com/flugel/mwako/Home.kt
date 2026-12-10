@@ -28,6 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
@@ -52,6 +53,8 @@ class Home : ComponentActivity() {
     private var language by mutableStateOf("system")
     private var practice:Motion?=null
     private var hits by mutableIntStateOf(0)
+    private val versionName by lazy { try { packageManager.getPackageInfo(packageName,0).versionName ?: "" } catch (e: Exception) { "" } }
+    private fun askNotifications(){ if(android.os.Build.VERSION.SDK_INT>=33&&checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)!=android.content.pm.PackageManager.PERMISSION_GRANTED)requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS),7) }
     override fun attachBaseContext(base:android.content.Context) = super.attachBaseContext(AppLanguage.wrap(base))
     private fun service(){val i=Intent(this,Listening::class.java);if(enabled && practice==null)startForegroundService(i) else stopService(i)}
     override fun onStart(){super.onStart();enabled=prefs.getBoolean("enabled",false);torch=Torch(this){light=torch?.on};service()}
@@ -68,6 +71,8 @@ class Home : ComponentActivity() {
         val preview = remember { Animatable(0f) }
         var edge by remember { mutableIntStateOf(1) }
         val scope = rememberCoroutineScope()
+        // Training stops with the activity (onStop); drop its dialog so it never shows a dead detector.
+        DisposableEffect(Unit){val watch=androidx.lifecycle.LifecycleEventObserver{_,event->if(event==androidx.lifecycle.Lifecycle.Event.ON_START&&practice==null&&(dialog=="train"||dialog=="absent"))dialog=""};lifecycle.addObserver(watch);onDispose{lifecycle.removeObserver(watch)}}
         PredictiveBackHandler(settings && dialog.isEmpty()) { events ->
             try {
                 events.collect { event ->
@@ -108,13 +113,13 @@ class Home : ComponentActivity() {
                         Icon(painterResource(R.drawable.sym_flashlight_on),getString(R.string.toggle),Modifier.size(40.dp),tint=if(light==true)Color.Black else Color.LightGray)}
                     Spacer(Modifier.height(14.dp));Text(when(light){true->getString(R.string.on_light);false->getString(R.string.off_light);null->getString(R.string.no_flash)},color=if(light==true)amber else palette.onSurfaceVariant)
                 }
-                Setting(getString(R.string.recognition),R.drawable.sym_gesture){Switch(enabled,{enabled=it;prefs.edit().putBoolean("enabled",it).apply();service()})};Spacer(Modifier.height(20.dp))
+                Setting(getString(R.string.recognition),R.drawable.sym_gesture){Switch(enabled,{enabled=it;prefs.edit().putBoolean("enabled",it).apply();if(it)askNotifications();service()})};Spacer(Modifier.height(20.dp))
             }else if(route=="about") Column(Modifier.verticalScroll(rememberScrollState())) {
                 Icon(painterResource(R.drawable.flame),null,Modifier.size(88.dp),tint=amber)
                 Text("Mwako",style=type.titleLarge,color=Color.White)
                 Text(getString(R.string.description),Modifier.padding(vertical=12.dp),color=palette.onSurfaceVariant)
                 Setting(getString(R.string.developer)){Text("Flügel",color=palette.onSurface)}
-                Choice(getString(R.string.version),"1.0.5"){
+                Choice(getString(R.string.version),versionName){
                     if(!developer && ++taps==7){developer=true;prefs.edit().putBoolean("developer",true).apply();android.widget.Toast.makeText(this@Home,getString(R.string.enabled),0).show()}
                 }
                 Choice("flugel.dev/Mwako",icon=R.drawable.sym_language){taps=0;try{startActivity(Intent(Intent.ACTION_VIEW,android.net.Uri.parse("https://flugel.dev/Mwako")))}catch(e:android.content.ActivityNotFoundException){android.widget.Toast.makeText(this@Home,getString(R.string.browser),0).show()}}
@@ -142,9 +147,9 @@ class Home : ComponentActivity() {
     }
 }
 @Composable private fun Section(label:String){Text(label,Modifier.padding(top=16.dp,bottom=4.dp),color=amber,style=MaterialTheme.typography.labelLarge)}
-@Composable private fun Setting(title:String,icon:Int?=null,end:@Composable ()->Unit){Row(Modifier.fillMaxWidth().heightIn(min=52.dp),verticalAlignment=Alignment.CenterVertically){if(icon!=null){Icon(painterResource(icon),null,Modifier.size(22.dp),tint=palette.onSurfaceVariant);Spacer(Modifier.width(14.dp))};Text(title,Modifier.weight(1f),color=palette.onSurface);end()}}
+@Composable private fun Setting(title:String,icon:Int?=null,end:@Composable ()->Unit){Row(Modifier.fillMaxWidth().heightIn(min=52.dp).semantics(mergeDescendants=true){},verticalAlignment=Alignment.CenterVertically){if(icon!=null){Icon(painterResource(icon),null,Modifier.size(22.dp),tint=palette.onSurfaceVariant);Spacer(Modifier.width(14.dp))};Text(title,Modifier.weight(1f),color=palette.onSurface);end()}}
 @Composable internal fun Choice(title:String,value:String="",icon:Int?=null,click:()->Unit){
-    Row(Modifier.fillMaxWidth().clickable(onClick=click).heightIn(min=52.dp),verticalAlignment=Alignment.CenterVertically){
+    Row(Modifier.fillMaxWidth().clickable(role=androidx.compose.ui.semantics.Role.Button,onClick=click).heightIn(min=52.dp),verticalAlignment=Alignment.CenterVertically){
         if(icon!=null){Icon(painterResource(icon),null,Modifier.size(22.dp),tint=palette.onSurfaceVariant);Spacer(Modifier.width(14.dp))}
         Text(title,Modifier.weight(1f),color=palette.onSurface);Text(value,color=palette.onSurfaceVariant)
     }
