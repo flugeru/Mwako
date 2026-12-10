@@ -118,7 +118,7 @@ class Home : ComponentActivity() {
                 Icon(painterResource(R.drawable.flame),null,Modifier.size(88.dp),tint=amber)
                 Text("Mwako",style=type.titleLarge,color=Color.White)
                 Text(getString(R.string.description),Modifier.padding(vertical=12.dp),color=palette.onSurfaceVariant)
-                Setting(getString(R.string.developer)){Text("Flügel",color=palette.onSurface)}
+                Setting(getString(R.string.developer)){Text("Flűgel",color=palette.onSurface)}
                 Choice(getString(R.string.version),versionName){
                     if(!developer && ++taps==7){developer=true;prefs.edit().putBoolean("developer",true).apply();android.widget.Toast.makeText(this@Home,getString(R.string.enabled),0).show()}
                 }
