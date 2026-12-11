@@ -3,12 +3,12 @@
 version = 4
 
 [[package]]
+name = "mwako"
+version = "0.1.0"
+
+[[package]]
 name = "mwako-replay"
 version = "0.2.0"
 dependencies = [
  "mwako",
 ]
-
-[[package]]
-name = "mwako"
-version = "0.1.0"

@@ -21,7 +21,13 @@ pub extern "system" fn Java_com_flugel_mwako_Lab_step(
 ) -> i32 {
     let mut guard = LAB.lock().unwrap();
     let d = guard.get_or_insert_with(Detector::default);
-    d.sample(t, [x, y, z], spin, threshold.clamp(4., 16.), goal.clamp(2, 3));
+    d.sample(
+        t,
+        [x, y, z],
+        spin,
+        threshold.clamp(4., 16.),
+        goal.clamp(2, 3),
+    );
     d.reason
 }
 #[no_mangle]

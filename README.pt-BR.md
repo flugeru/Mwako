@@ -19,3 +19,9 @@
 ## Compilar o aplicativo
 
 Na raiz do projeto, execute `scripts/build-native.ps1` e depois `gradle :android:assembleDebug`. Para testar o reconhecimento separadamente, execute `cargo test --manifest-path engine/Cargo.toml`.
+
+Requisitos: Android SDK com NDK 27.0.12077973, Rust com os quatro alvos Android, JDK 17 e Gradle. O script de compilação nativa é PowerShell (Windows).
+
+## Privacidade, segurança e contribuição
+
+Sem conta, sem anúncios e sem uso de rede para os gestos. Leia a [política de privacidade](docs/legal/privacidade.html) e os [termos de uso](docs/legal/termos.html). Relate vulnerabilidades como descrito em [SECURITY.md](SECURITY.md); veja [CONTRIBUTING.md](CONTRIBUTING.md) para colaborar.

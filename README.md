@@ -19,3 +19,9 @@
 ## Build from source
 
 Run `scripts/build-native.ps1` from the project root, then `gradle :android:assembleDebug`. To test the Rust detector separately, run `cargo test --manifest-path engine/Cargo.toml`.
+
+Prerequisites: Android SDK with NDK 27.0.12077973, Rust with the four Android targets, JDK 17 and Gradle. The native build script is PowerShell (Windows).
+
+## Privacy, security and contributing
+
+No account, no ads, no network use for gestures. Read the [privacy policy](docs/legal/privacy.html) and [terms](docs/legal/terms.html). Report vulnerabilities as described in [SECURITY.md](SECURITY.md); see [CONTRIBUTING.md](CONTRIBUTING.md) to help.
