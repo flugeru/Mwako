@@ -16,3 +16,9 @@ local.properties
 /publishing/
 /branding/
 /tools/
+.env
+.env.*
+*.pem
+*.key
+keystore.properties
+google-services.json
