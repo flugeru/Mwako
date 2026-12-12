@@ -16,6 +16,16 @@
 2. In **Settings**, choose two or three strokes. Open **Gesture training** to tune sensitivity without switching on the flashlight.
 3. Enable **Background recognition** to use the gesture in other apps. Screen-off detection depends on the device’s sensors and battery settings.
 
+## Download
+
+The **APK** workflow on the [Actions page](https://github.com/flugeru/Mwako/actions/workflows/apk.yml) builds the latest version. Open the newest successful run and download `mwako-apk`; `universal` works on any phone, `arm64-v8a` is smaller and fits most recent ones. These builds are signed with a temporary test key, so uninstall the previous version before installing a new one.
+
+## Privacy
+
+Mwako does not ask for internet permission, needs no account and shows no ads. Movement is analysed on the phone. See the [privacy policy](docs/legal/privacidade.html) and [terms](docs/legal/termos.html) (in Portuguese).
+
 ## Build from source
+
+Requirements: JDK 17 or newer, Android SDK 36 with NDK 27.0.12077973, Gradle 8.13, Rust with the four Android targets and PowerShell.
 
 Run `scripts/build-native.ps1` from the project root, then `gradle :android:assembleDebug`. To test the Rust detector separately, run `cargo test --manifest-path engine/Cargo.toml`.
