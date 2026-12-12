@@ -5,8 +5,8 @@
 Acenda ou apague a lanterna com dois movimentos laterais do pulso.<br>
 Sem permissão de internet, sem conta e sem anúncios.
 
-[![Release](https://img.shields.io/github/v/release/flugeru/Mwako)](https://github.com/flugeru/Mwako/releases/latest)
-[![Licença](https://img.shields.io/github/license/flugeru/Mwako)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/flugeru/Mwako?color=ffbe58)](https://github.com/flugeru/Mwako/releases/latest)
+[![Licença](https://img.shields.io/github/license/flugeru/Mwako?color=ffbe58)](LICENSE)
 [![Página do projeto](https://img.shields.io/badge/website-flugel.dev-ffbe58)](https://flugel.dev/Mwako/)
 
 [English](README.md) · Português (Brasil)
