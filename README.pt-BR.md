@@ -27,7 +27,6 @@ O Mwako transforma um movimento do pulso no interruptor da lanterna, sem precisa
 - Pode continuar detectando enquanto você usa outros aplicativos.
 - Dois ou três movimentos por gesto, com sensibilidade ajustável.
 - Uma tela de treino que conta os gestos sem acender a luz.
-- Interface em 15 idiomas.
 
 ## Como usar
 

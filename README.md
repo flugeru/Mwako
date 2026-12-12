@@ -27,7 +27,6 @@ Mwako turns a wrist movement into a flashlight switch, so you do not have to unl
 - Can keep listening while you use other apps.
 - Two or three strokes per gesture, with adjustable sensitivity.
 - A training screen that counts gestures without switching on the light.
-- Interface in 15 languages.
 
 ## Using Mwako
 
