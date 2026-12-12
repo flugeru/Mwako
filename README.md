@@ -1,20 +1,33 @@
-<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/mwako.png"><img src="docs/media/mwako-light.png" width="720" alt="Mwako"></picture></h1>
+<div align="center">
 
-<p align="center">Turn the flashlight on or off with two sideways strokes of your wrist.</p>
-<p align="center">
-<a href="https://github.com/flugeru/Mwako/releases/latest"><img src="https://img.shields.io/github/v/release/flugeru/Mwako?color=ffbe58" alt="Release"></a>
-<a href="LICENSE"><img src="https://img.shields.io/github/license/flugeru/Mwako?color=ffbe58" alt="License"></a>
-<a href="https://flugel.dev/Mwako/"><img src="https://img.shields.io/badge/website-flugel.dev-ffbe58" alt="Project page"></a>
-<img src="https://img.shields.io/badge/Android-8.0%2B-ffbe58" alt="Android 8.0+">
-</p>
-<p align="center"><strong>English</strong> · <a href="README.pt-BR.md">Português (Brasil)</a></p>
-<p align="center"><strong><a href="https://github.com/flugeru/Mwako/releases/latest/download/Mwako-universal.apk">Download APK</a></strong> · <a href="https://flugel.dev/Mwako/">Project page</a></p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/mwako.png"><img src="docs/media/mwako-light.png" width="440" alt="Mwako"></picture>
 
-<p align="center">
-<a href="docs/media/home-en.png"><img src="docs/media/home-en.png" width="32%" alt="Home"></a>
-<a href="docs/media/settings-en.png"><img src="docs/media/settings-en.png" width="32%" alt="Settings"></a>
-<a href="docs/media/practice-en.png"><img src="docs/media/practice-en.png" width="32%" alt="Gesture training"></a>
-</p>
+Turn the flashlight on or off with two sideways strokes of your wrist.<br>
+No internet permission, no account and no ads.
+
+[![Release](https://img.shields.io/github/v/release/flugeru/Mwako)](https://github.com/flugeru/Mwako/releases/latest)
+[![License](https://img.shields.io/github/license/flugeru/Mwako)](LICENSE)
+[![Project page](https://img.shields.io/badge/website-flugel.dev-ffbe58)](https://flugel.dev/Mwako/)
+
+English · [Português (Brasil)](README.pt-BR.md)
+
+<br>
+
+<img src="docs/media/home-en.png" width="30%" alt="Home screen with the flashlight button">
+<img src="docs/media/settings-en.png" width="30%" alt="Settings">
+<img src="docs/media/practice-en.png" width="30%" alt="Gesture training">
+
+</div>
+
+## What it does
+
+Mwako turns a wrist movement into a flashlight switch, so you do not have to unlock the phone and look for a button. The movement is analysed on the phone by a small detector written in Rust.
+
+- Works from the gesture or from the button on the home screen.
+- Can keep listening while you use other apps.
+- Two or three strokes per gesture, with adjustable sensitivity.
+- A training screen that counts gestures without switching on the light.
+- Interface in 15 languages.
 
 ## Using Mwako
 
@@ -26,11 +39,13 @@
 
 [Latest release](https://github.com/flugeru/Mwako/releases/latest) · [All releases](https://github.com/flugeru/Mwako/releases)
 
+Android 8.0 or later.
+
 | File | For |
 |---|---|
-| `Mwako-universal.apk` | Any phone (arm64, 32-bit ARM, x86, x86_64) |
-| `Mwako-arm64-v8a.apk` | Most recent devices, smaller |
-| `Mwako-armeabi-v7a.apk` | 32-bit ARM devices |
+| [`Mwako-universal.apk`](https://github.com/flugeru/Mwako/releases/latest/download/Mwako-universal.apk) | Any phone. Pick this one if unsure |
+| [`Mwako-arm64-v8a.apk`](https://github.com/flugeru/Mwako/releases/latest/download/Mwako-arm64-v8a.apk) | Most recent devices, smaller file |
+| [`Mwako-armeabi-v7a.apk`](https://github.com/flugeru/Mwako/releases/latest/download/Mwako-armeabi-v7a.apk) | Older 32-bit ARM devices |
 
 All releases use the same signing key, so new versions install over the previous one. If you have an older test build, uninstall it once.
 

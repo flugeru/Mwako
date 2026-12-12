@@ -1,20 +1,33 @@
-<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/mwako.png"><img src="docs/media/mwako-light.png" width="720" alt="Mwako"></picture></h1>
+<div align="center">
 
-<p align="center">Acenda ou apague a lanterna com dois movimentos laterais do pulso.</p>
-<p align="center">
-<a href="https://github.com/flugeru/Mwako/releases/latest"><img src="https://img.shields.io/github/v/release/flugeru/Mwako?color=ffbe58" alt="Release"></a>
-<a href="LICENSE"><img src="https://img.shields.io/github/license/flugeru/Mwako?color=ffbe58" alt="Licença"></a>
-<a href="https://flugel.dev/Mwako/"><img src="https://img.shields.io/badge/website-flugel.dev-ffbe58" alt="Página do projeto"></a>
-<img src="https://img.shields.io/badge/Android-8.0%2B-ffbe58" alt="Android 8.0+">
-</p>
-<p align="center"><a href="README.md">English</a> · <strong>Português (Brasil)</strong></p>
-<p align="center"><strong><a href="https://github.com/flugeru/Mwako/releases/latest/download/Mwako-universal.apk">Baixar APK</a></strong> · <a href="https://flugel.dev/Mwako/">Página do projeto</a></p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/mwako.png"><img src="docs/media/mwako-light.png" width="440" alt="Mwako"></picture>
 
-<p align="center">
-<a href="docs/media/home-pt.png"><img src="docs/media/home-pt.png" width="32%" alt="Tela inicial"></a>
-<a href="docs/media/settings-pt.png"><img src="docs/media/settings-pt.png" width="32%" alt="Configurações"></a>
-<a href="docs/media/practice-pt.png"><img src="docs/media/practice-pt.png" width="32%" alt="Treino de gestos"></a>
-</p>
+Acenda ou apague a lanterna com dois movimentos laterais do pulso.<br>
+Sem permissão de internet, sem conta e sem anúncios.
+
+[![Release](https://img.shields.io/github/v/release/flugeru/Mwako)](https://github.com/flugeru/Mwako/releases/latest)
+[![Licença](https://img.shields.io/github/license/flugeru/Mwako)](LICENSE)
+[![Página do projeto](https://img.shields.io/badge/website-flugel.dev-ffbe58)](https://flugel.dev/Mwako/)
+
+[English](README.md) · Português (Brasil)
+
+<br>
+
+<img src="docs/media/home-pt.png" width="30%" alt="Tela inicial com o botão da lanterna">
+<img src="docs/media/settings-pt.png" width="30%" alt="Configurações">
+<img src="docs/media/practice-pt.png" width="30%" alt="Treino de gestos">
+
+</div>
+
+## O que ele faz
+
+O Mwako transforma um movimento do pulso no interruptor da lanterna, sem precisar desbloquear o celular e procurar um botão. O movimento é analisado no próprio aparelho por um pequeno detector escrito em Rust.
+
+- Funciona pelo gesto ou pelo botão da tela inicial.
+- Pode continuar detectando enquanto você usa outros aplicativos.
+- Dois ou três movimentos por gesto, com sensibilidade ajustável.
+- Uma tela de treino que conta os gestos sem acender a luz.
+- Interface em 15 idiomas.
 
 ## Como usar
 
@@ -26,11 +39,13 @@
 
 [Versão mais recente](https://github.com/flugeru/Mwako/releases/latest) · [Todas as versões](https://github.com/flugeru/Mwako/releases)
 
+Android 8.0 ou superior.
+
 | Arquivo | Para |
 |---|---|
-| `Mwako-universal.apk` | Qualquer celular (arm64, ARM de 32 bits, x86, x86_64) |
-| `Mwako-arm64-v8a.apk` | A maioria dos aparelhos recentes, menor |
-| `Mwako-armeabi-v7a.apk` | Aparelhos ARM de 32 bits |
+| [`Mwako-universal.apk`](https://github.com/flugeru/Mwako/releases/latest/download/Mwako-universal.apk) | Qualquer celular. Na dúvida, use este |
+| [`Mwako-arm64-v8a.apk`](https://github.com/flugeru/Mwako/releases/latest/download/Mwako-arm64-v8a.apk) | A maioria dos aparelhos recentes, arquivo menor |
+| [`Mwako-armeabi-v7a.apk`](https://github.com/flugeru/Mwako/releases/latest/download/Mwako-armeabi-v7a.apk) | Aparelhos ARM de 32 bits mais antigos |
 
 Todas as versões usam a mesma chave de assinatura e instalam por cima da anterior. Se você tem uma compilação de teste antiga, desinstale-a uma vez.
 
