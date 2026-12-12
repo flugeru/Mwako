@@ -6,7 +6,7 @@ Turn the flashlight on or off with two sideways strokes of your wrist.<br>
 No internet permission, no account and no ads.
 
 [![Release](https://img.shields.io/github/v/release/flugeru/Mwako?color=ffbe58)](https://github.com/flugeru/Mwako/releases/latest)
-[![License](https://img.shields.io/github/license/flugeru/Mwako?color=ffbe58)](LICENSE)
+[![License](https://img.shields.io/badge/license-GPL--3.0-ffbe58)](LICENSE)
 [![Project page](https://img.shields.io/badge/website-flugel.dev-ffbe58)](https://flugel.dev/Mwako/)
 
 English · [Português (Brasil)](README.pt-BR.md)
