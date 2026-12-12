@@ -28,8 +28,14 @@ jobs:
       - name: Build native libraries
         shell: pwsh
         run: ./scripts/build-native.ps1
-      - name: Build APK
-        run: gradle :android:assembleRelease -PlocalInstall --no-daemon
+      - name: Build signed APK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.MWAKO_KEYSTORE_BASE64 }}
+          MWAKO_KEYSTORE_PASSWORD: ${{ secrets.MWAKO_KEYSTORE_PASSWORD }}
+        run: |
+          export MWAKO_KEYSTORE="$RUNNER_TEMP/mwako-upload.p12"
+          echo "$KEYSTORE_BASE64" | base64 -d > "$MWAKO_KEYSTORE"
+          gradle :android:assembleRelease --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: mwako-apk

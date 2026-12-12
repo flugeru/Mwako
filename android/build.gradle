@@ -19,5 +19,11 @@ android {
     defaultConfig { applicationId 'com.flugel.mwako'; minSdk 26; targetSdk 36; versionCode 6; versionName '1.0.5' }
     splits { abi { enable !gradle.startParameter.taskNames.any { it.toLowerCase().contains('bundle') }; reset(); include 'armeabi-v7a','arm64-v8a','x86','x86_64'; universalApk true } }
     if (project.hasProperty('localInstall')) { buildTypes.release.signingConfig = signingConfigs.debug }
+    def keyFile = System.getenv('MWAKO_KEYSTORE')
+    if (keyFile) {
+        def keyPass = System.getenv('MWAKO_KEYSTORE_PASSWORD')
+        signingConfigs { upload { storeFile file(keyFile); storeType 'pkcs12'; storePassword keyPass; keyAlias 'mwako-upload'; keyPassword keyPass } }
+        buildTypes.release.signingConfig = signingConfigs.upload
+    }
     buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt') } }
 }

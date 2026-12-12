@@ -18,7 +18,7 @@
 
 ## Baixar
 
-O workflow **APK** na [aba Actions](https://github.com/flugeru/Mwako/actions/workflows/apk.yml) compila a versão mais recente. Abra a última execução bem-sucedida e baixe `mwako-apk`; o `universal` serve em qualquer celular, o `arm64-v8a` é menor e atende a maioria dos aparelhos recentes. Essas compilações usam uma chave de teste temporária, por isso desinstale a versão anterior antes de instalar a nova.
+O workflow **APK** na [aba Actions](https://github.com/flugeru/Mwako/actions/workflows/apk.yml) compila a versão mais recente. Abra a última execução bem-sucedida e baixe `mwako-apk`; o `universal` serve em qualquer celular, o `arm64-v8a` é menor e atende a maioria dos aparelhos recentes. Todas usam a mesma chave de assinatura, então as versões novas instalam por cima. Se você tem uma compilação de teste antiga, desinstale-a uma vez.
 
 ## Privacidade
 

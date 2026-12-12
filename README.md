@@ -18,7 +18,7 @@
 
 ## Download
 
-The **APK** workflow on the [Actions page](https://github.com/flugeru/Mwako/actions/workflows/apk.yml) builds the latest version. Open the newest successful run and download `mwako-apk`; `universal` works on any phone, `arm64-v8a` is smaller and fits most recent ones. These builds are signed with a temporary test key, so uninstall the previous version before installing a new one.
+The **APK** workflow on the [Actions page](https://github.com/flugeru/Mwako/actions/workflows/apk.yml) builds the latest version. Open the newest successful run and download `mwako-apk`; `universal` works on any phone, `arm64-v8a` is smaller and fits most recent ones. All builds use the same release key, so new versions install over the previous one. If you have an older test build, uninstall it once.
 
 ## Privacy
 
